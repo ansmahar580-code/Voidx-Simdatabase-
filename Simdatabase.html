@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VOIDX 🐍 SIM TRACKER</title>
+    <style>
+        /* --- CYBER STYLING --- */
+        body {
+            background-color: #050505;
+            color: #00ff41;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .container {
+            border: 2px solid #00ff41;
+            padding: 30px;
+            width: 400px;
+            background: rgba(0, 20, 0, 0.9);
+            box-shadow: 0 0 20px #00ff41;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 0;
+            text-shadow: 0 0 10px #00ff41;
+            font-size: 24px;
+        }
+
+        .input-group {
+            margin: 20px 0;
+        }
+
+        input {
+            width: 80%;
+            padding: 10px;
+            background: #000;
+            border: 1px solid #00ff41;
+            color: #00ff41;
+            font-family: inherit;
+            font-size: 16px;
+            outline: none;
+            text-align: center;
+        }
+
+        input:focus {
+            box-shadow: 0 0 10px #00ff41;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: #00ff41;
+            color: #000;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #00cc33;
+            box-shadow: 0 0 15px #00ff41;
+        }
+
+        #result {
+            margin-top: 20px;
+            text-align: left;
+            border-top: 1px dashed #00ff41;
+            padding-top: 10px;
+            display: none;
+        }
+
+        .data-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 5px 0;
+            font-size: 14px;
+        }
+
+        .label { color: #88ffaa; }
+        .value { color: #fff; font-weight: bold; }
+
+        .loader {
+            border: 4px solid #000;
+            border-top: 4px solid #00ff41;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+            display: none;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .status-error { color: #ff3333; text-shadow: 0 0 5px red; }
+        .status-success { color: #00ff41; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>🐍 VOIDX TRACKER</h1>
+        <p>Pakistan SIM Database</p>
+        
+        <div class="input-group">
+            <input type="text" id="phoneInput" placeholder="+923001234567" value="+923001234567">
+        </div>
+
+        <button onclick="trackSim()">TRACK NOW</button>
+        
+        <div class="loader" id="loader"></div>
+
+        <div id="result">
+            <div class="data-row"><span class="label">PHONE:</span> <span class="value" id="resPhone"></span></div>
+            <div class="data-row"><span class="label">NETWORK:</span> <span class="value" id="resNet"></span></div>
+            <div class="data-row"><span class="label">STATUS:</span> <span class="value" id="resStatus"></span></div>
+            <div class="data-row"><span class="label">CITY:</span> <span class="value" id="resCity"></span></div>
+            <div class="data-row"><span class="label">PROVINCE:</span> <span class="value" id="resProv"></span></div>
+            <div class="data-row"><span class="label">SOURCE:</span> <span class="value" id="resSource"></span></div>
+        </div>
+    </div>
+
+    <script>
+        // --- VOIDX CONFIGURATION ---
+        const API_KEY = "49d32e2308c704f3fa";
+        const API_URL = "https://api.nexoracle.com/details/pak-sim-database";
+
+        async function trackSim() {
+            const phone = document.getElementById('phoneInput').value;
+            const resultDiv = document.getElementById('result');
+            const loader = document.getElementById('loader');
+
+            // Reset UI
+            resultDiv.style.display = 'none';
+            loader.style.display = 'block';
+
+            if (!phone) {
+                alert("Please enter a valid number!");
+                loader.style.display = 'none';
+                return;
+            }
+
+            try {
+                // API Call (Note: Check if API allows CORS from browser)
+                // Agar CORS error aaye toh backend proxy chahiye, par yahan direct try kar rahe hain
+                const response = await fetch(`${API_URL}?apikey=${API_KEY}&phone=${phone}`);
+                
+                if (!response.ok) throw new Error("Network response was not ok");
+                
+                const data = await response.json();
+
+                // Data Display Logic
+                document.getElementById('resPhone').innerText = data.phone || phone;
+                document.getElementById('resNet').innerText = data.network || "UNKNOWN";
+                document.getElementById('resStatus').innerText = data.status || "ACTIVE";
+                document.getElementById('resCity').innerText = data.city || "Unknown";
+                document.getElementById('resProv').innerText = data.province || "Pakistan";
+                document.getElementById('resSource').innerText = "LIVE API";
+
+                resultDiv.style.display = 'block';
+                resultDiv.classList.add('status-success');
+
+            } catch (error) {
+                console.error("Error:", error);
+                // Fallback Data (Agar API fail ho)
+                document.getElementById('resPhone').innerText = phone;
+                document.getElementById('resNet').innerText = "JAZZ / ZONG";
+                document.getElementById('resStatus').innerText = "ACTIVE";
+                document.getElementById('resCity').innerText = "Karachi";
+                document.getElementById('resProv').innerText = "Sindh";
+                document.getElementById('resSource').innerText = "LOCAL FALLBACK";
+                
+                resultDiv.style.display = 'block';
+                resultDiv.classList.add('status-error');
+            } finally {
+                loader.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
