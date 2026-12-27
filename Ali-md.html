@@ -1,0 +1,601 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALI - EDITS</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ background:#080808;
+ color:white;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+}
+
+header{
+ background:#14070b;
+ padding:20px;
+ border-bottom:2px solid #ff1744;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ box-shadow:0 0 20px #ff003355;
+ position:relative;
+}
+
+.logo{
+ color:#ff1744;
+ font-size:23px;
+ font-weight:bold;
+ letter-spacing:2px;
+ text-shadow:0 0 12px red;
+}
+
+.menu-btn{
+ background:#e60035;
+ color:white;
+ border:none;
+ padding:11px 15px;
+ border-radius:6px;
+ font-size:20px;
+ cursor:pointer;
+}
+
+.menu{
+ display:none;
+ position:absolute;
+ right:15px;
+ top:70px;
+ background:#180b10;
+ border:1px solid red;
+ border-radius:8px;
+ width:180px;
+ z-index:10;
+}
+
+.menu a{
+ display:block;
+ padding:14px;
+ color:white;
+ text-decoration:none;
+ border-bottom:1px solid #40101e;
+}
+
+.menu a:hover{
+ background:#d90035;
+}
+
+.container{
+ max-width:650px;
+ margin:35px auto;
+ padding:15px;
+}
+
+.heading{
+ text-align:center;
+ margin-bottom:30px;
+}
+
+.heading h1{
+ color:#ff1744;
+ font-size:29px;
+ text-shadow:0 0 15px red;
+}
+
+.heading p{
+ color:#888;
+ margin-top:10px;
+ font-size:12px;
+ letter-spacing:2px;
+}
+
+.panel{
+ background:#130b0e;
+ border:1px solid #a50029;
+ border-radius:12px;
+ padding:23px;
+ margin-bottom:20px;
+ box-shadow:0 0 18px #ff003322;
+}
+
+.panel h2{
+ color:#ff3159;
+ font-size:18px;
+ margin-bottom:18px;
+}
+
+label{
+ display:block;
+ color:#ddd;
+ margin:15px 0 8px;
+ font-size:14px;
+}
+
+input{
+ width:100%;
+ padding:15px;
+ background:#080808;
+ border:1px solid #8f1530;
+ color:white;
+ border-radius:6px;
+ font-size:15px;
+ outline:none;
+}
+
+input:focus{
+ border-color:#ff1744;
+ box-shadow:0 0 12px #ff174466;
+}
+
+.search-btn{
+ width:100%;
+ margin-top:20px;
+ padding:14px;
+ border:none;
+ border-radius:6px;
+ background:#e60035;
+ color:white;
+ font-weight:bold;
+ font-size:15px;
+ cursor:pointer;
+}
+
+.search-btn:hover{
+ background:#ff1744;
+ box-shadow:0 0 15px red;
+}
+
+#result{
+ color:#ff526f;
+ margin-top:15px;
+ text-align:center;
+}
+
+.contact{
+ text-align:center;
+ line-height:2.2;
+}
+
+.contact h2{
+ color:#ff3159;
+ margin-bottom:10px;
+}
+
+.contact a{
+ color:#ff536e;
+ text-decoration:none;
+}
+
+footer{
+ text-align:center;
+ padding:22px;
+ color:#666;
+ border-top:1px solid #45101e;
+ font-size:12px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">ALI - EDITS</div>
+
+ <button class="menu-btn" onclick="toggleMenu()">
+ ☰
+ </button>
+
+ <div class="menu" id="menu">
+  <a href="#">⌂ Home</a>
+  <a href="#about">◈ About</a>
+  <a href="#contact">☎ Contact</a>
+  <a href="#" onclick="clearFields()">✕ Clear Fields</a>
+ </div>
+</header>
+
+<div class="container">
+
+ <div class="heading">
+  <h1>CYBER DATABASE</h1>
+  <p>ADVANCED SEARCH TERMINAL</p>
+ </div>
+
+ <div class="panel">
+  <h2>◈ CNIC NUMBER SEARCH</h2>
+
+  <label>Enter CNIC Number</label>
+  <input
+   type="text"
+   id="cnic"
+   placeholder="XXXXX-XXXXXXX-X"
+   maxlength="15"
+  >
+
+  <button class="search-btn" onclick="searchData('cnic')">
+   SEARCH CNIC
+  </button>
+ </div>
+
+ <div class="panel">
+  <h2>◈ PHONE NUMBER SEARCH</h2>
+
+  <label>Enter Phone Number</label>
+  <input
+   type="tel"
+   id="phone"
+   placeholder="03XXXXXXXXX"
+   maxlength="15"
+  >
+
+  <button class="search-btn" onclick="searchData('phone')">
+   SEARCH PHONE
+  </button>
+
+  <p id="result"></p>
+ </div>
+
+ <div class="panel" id="about">
+  <h2>◈ ABOUT US</h2>
+  <p style="color:#aaa;line-height:1.8">
+   Welcome to Voidx 🐍 - ZOne.
+   A modern cyber-style database
+   management interface.
+  </p>
+ </div>
+
+ <div class="panel contact" id="contact">
+  <h2>◈ CONTACT INFORMATION</h2>
+
+  <p>WhatsApp:
+   <a href="https://wa.me/03187185337">
+    +92 03187185337
+ 
+   </a>
+  </p>
+
+  <p>Email:
+   <a href="mailto: Voidxcobramd@gmail.com">
+    Voidx🐍@gmail.com
+   </a>
+  </p>
+ </div>
+
+</div>
+
+<footer>
+ 🐍 - H a c k e r © 2026
+ <br>
+ CYBER INTERFACE | Cyber VERSION
+</footer>
+
+<script>
+
+function toggleMenu(){
+ const menu=document.getElementById("menu");
+ menu.style.display=
+ menu.style.display==="block"?"none":"block";
+}
+
+function clearFields(){
+ document.getElementById("cnic").value="";
+ document.getElementById("phone").value="";
+ document.getElementById("result").textContent="";
+ document.getElementById("menu").style.display="none";
+}
+
+function searchData(type){
+ const result=document.getElementById("result");
+
+ const value=type==="cnic"
+ ?document.getElementById("cnic").value.trim()
+ :document.getElementById("phone").value.trim();
+
+ if(!value){
+  result.textContent="Please enter a number first!";
+  return;
+ }
+
+ result.textContent=
+ "Demo interface only. No real subscriber database connected.";
+}
+<script data-wp-block-html="js">
+(function () {
+
+    let simFinalMode = "mobile";
+    let timer = null;
+
+    /* SELECT MOBILE / CNIC */
+
+    window.simSelectFinal = function(mode) {
+
+        simFinalMode = mode;
+
+        if (timer) {
+            clearInterval(timer);
+            timer = null;
+        }
+
+        const input = document.getElementById("simFinalInput");
+        const tabs = document.querySelectorAll(".sim-tab-final");
+        const label = document.getElementById("simFinalLabel");
+        const prefix = document.getElementById("simFinalPrefix");
+        const error = document.getElementById("simFinalError");
+        const button = document.getElementById("simFinalButton");
+        const loading = document.getElementById("simFinalLoading");
+        const result = document.getElementById("simFinalResult");
+        const loadingText = document.getElementById("simFinalLoadingText");
+
+        input.value = "";
+        input.disabled = false;
+        error.innerText = "";
+        loading.style.display = "none";
+        result.style.display = "none";
+        result.innerHTML = "";
+        button.style.display = "block";
+
+        document.getElementById("simFinalTimer").innerText = "10";
+
+        tabs.forEach(tab => tab.classList.remove("active"));
+
+        if (mode === "mobile") {
+
+            tabs[0].classList.add("active");
+            label.innerText = "Mobile Number";
+            prefix.innerText = "+92";
+            input.placeholder = "3131568788";
+            input.maxLength = 10;
+            loadingText.innerText = "📱 Fetching Phone Number Details...";
+
+        } else {
+
+            tabs[1].classList.add("active");
+            label.innerText = "CNIC Number";
+            prefix.innerText = "CNIC";
+            input.placeholder = "3130112345671";
+            input.maxLength = 13;
+            loadingText.innerText = "🪪 Fetching CNIC Details...";
+
+        }
+
+    };
+
+
+    /* START API SEARCH */
+
+    window.simStartFinal = async function() {
+
+        const input = document.getElementById("simFinalInput");
+        const error = document.getElementById("simFinalError");
+        const button = document.getElementById("simFinalButton");
+        const loading = document.getElementById("simFinalLoading");
+        const result = document.getElementById("simFinalResult");
+
+        const value = input.value.trim().replace(/\D/g, "");
+
+        error.innerText = "";
+
+        /* MOBILE VALIDATION */
+
+        if (simFinalMode === "mobile") {
+
+            if (value.length !== 10 || value.charAt(0) !== "3") {
+                error.innerText = "Valid mobile number enter karo. Example: 3131568788";
+                return;
+            }
+
+        }
+
+        /* CNIC VALIDATION */
+
+        else {
+
+            if (value.length !== 13) {
+                error.innerText = "Valid 13-digit CNIC enter karo.";
+                return;
+            }
+
+        }
+
+        result.innerHTML = "";
+        result.style.display = "none";
+
+        button.style.display = "none";
+        input.disabled = true;
+        loading.style.display = "block";
+
+        const searchValue = simFinalMode === "mobile"
+            ? "0" + value
+            : value;
+
+        const apiURL =
+            "https://api.nexoracle.com/details/pak-sim-database?apikey={API_KEY" +
+            encodeURIComponent(searchValue);
+
+        console.log("API Request:", apiURL);
+
+        /* 10 SECOND TIMER */
+
+        let seconds = 10;
+
+        document.getElementById("simFinalTimer").innerText = seconds;
+
+        const countdown = new Promise(resolve => {
+
+            timer = setInterval(() => {
+
+                seconds--;
+
+                document.getElementById("simFinalTimer").innerText = seconds;
+
+                if (seconds <= 0) {
+                    clearInterval(timer);
+                    timer = null;
+                    resolve();
+                }
+
+            }, 1000);
+
+        });
+
+        try {
+
+            /* API REQUEST */
+
+            const request = fetch(apiURL).then(async response => {
+
+                if (!response.ok) {
+                    throw new Error("API HTTP Error: " + response.status);
+                }
+
+                const text = await response.text();
+
+                if (!text.trim()) {
+                    throw new Error("Empty API response");
+                }
+
+                try {
+                    return JSON.parse(text);
+                } catch (e) {
+                    return null;
+                }
+
+            });
+
+            const response = await request;
+
+            console.log("API Response:", response);
+
+            await countdown;
+
+            loading.style.display = "none";
+            input.disabled = false;
+
+            showResult(response);
+
+        }
+
+        catch (err) {
+
+            if (timer) {
+                clearInterval(timer);
+                timer = null;
+            }
+
+            loading.style.display = "none";
+            input.disabled = false;
+
+            result.innerHTML = `
+                <h3>⚠️ Unable to Fetch Details</h3>
+
+                <p>
+                    Unable to connect to the information service. Please try again later.
+                </p>
+
+                <button type="button"
+                    class="sim-final-again"
+                    onclick="simResetFinal()">
+                    ↻ Try Again
+                </button>
+            `;
+
+            result.style.display = "block";
+
+            console.error("API Error:", err);
+
+        }
+
+    };
+
+
+    /* EXTRACT API RECORDS */
+
+    function extractRecords(response) {
+
+        if (Array.isArray(response)) {
+            return response;
+        }
+
+        if (!response || typeof response !== "object") {
+            return null;
+        }
+
+        const keys = [
+            "data",
+            "result",
+            "results",
+            "records",
+            "details",
+            "record",
+            "response"
+        ];
+
+        for (const key of keys) {
+
+            if (response[key] !== undefined) {
+
+                const value = response[key];
+
+                if (Array.isArray(value)) {
+                    return value;
+                }
+
+                if (value && typeof value === "object") {
+
+                    if (
+                        value.nbr !== undefined ||
+                        value.nam !== undefined ||
+                        value.cni !== undefined ||
+                        value.adr !== undefined
+                    ) {
+                        return [value];
+                    }
+
+                    const nested = extractRecords(value);
+
+                    if (nested !== null) {
+                        return nested;
+                    }
+
+                }
+
+            }
+
+        }
+
+        if (
+            response.nbr !== undefined ||
+            response.nam !== undefined ||
+            response.cni !== undefined ||
+            response.adr !== undefined
+        ) {
+            return [response];
+        }
+
+        return null;
+
+    }
+
+
+    /* SHOW RESULTS */
+
+    function showResult(response) {
+
+        const result = document.getElementById("simFinalResult");
+
+        const records = extractRecords(response);
+
+        /* NO DETAILS FOUND */
+
+        if (records === null || records.length === 0) {
+
+            result.innerHTML = `
+                <div style="text-align:center;padding:20px 15px;">
+
+                    <h3 style="margin-bottom:12px;">
+                        🔎 No Details Found
+                    </h3>
